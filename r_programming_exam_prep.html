@@ -1,0 +1,265 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.container { padding: 1rem 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
+.tab { padding: 6px 14px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-secondary); font-size: 13px; cursor: pointer; transition: all 0.15s; }
+.tab.active { background: #EEEDFE; border-color: #AFA9EC; color: #3C3489; font-weight: 500; }
+.unit { display: none; }
+.unit.active { display: block; }
+.section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.section h3 { font-size: 14px; font-weight: 500; color: #3C3489; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px; }
+.badge { background: #EEEDFE; color: #3C3489; font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.badge.green { background: #EAF3DE; color: #3B6D11; }
+.badge.amber { background: #FAEEDA; color: #854F0B; }
+.badge.coral { background: #FAECE7; color: #993C1D; }
+.item { font-size: 13px; color: var(--color-text-primary); padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); line-height: 1.5; }
+.item:last-child { border-bottom: none; }
+.item strong { font-weight: 500; }
+.code { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 8px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--color-text-primary); margin: 6px 0; white-space: pre-wrap; line-height: 1.6; }
+.q { background: #FAEEDA; border-left: 3px solid #EF9F27; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 8px 12px; font-size: 13px; color: #412402; margin: 6px 0; }
+.tip { background: #EAF3DE; border-left: 3px solid #639922; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 8px 12px; font-size: 13px; color: #173404; margin: 6px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media(max-width: 500px) { .grid2 { grid-template-columns: 1fr; } }
+.pill { display: inline-block; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 20px; padding: 2px 10px; font-size: 12px; margin: 2px; color: var(--color-text-secondary); }
+</style>
+<div class="container">
+<h2 class="sr-only">R Programming exam revision guide covering all 5 units</h2>
+<div class="tabs">
+  <div class="tab active" onclick="show(0)">Unit 1</div>
+  <div class="tab" onclick="show(1)">Unit 2</div>
+  <div class="tab" onclick="show(2)">Unit 3</div>
+  <div class="tab" onclick="show(3)">Unit 4</div>
+  <div class="tab" onclick="show(4)">Unit 5</div>
+  <div class="tab" onclick="show(5)">Quick MCQs</div>
+</div>
+
+<div class="unit active" id="u0">
+  <div class="section">
+    <h3><span class="badge">Unit 1</span> Introduction, Vectors & Basics</h3>
+    <div class="item"><strong>R created by:</strong> Ross Ihaka & Robert Gentleman, Univ. of Auckland. First stable version: 2000. CRAN announced: 1997.</div>
+    <div class="item"><strong>R is:</strong> Open-source, interpreted, object-oriented, cross-platform (Windows/Mac/Linux).</div>
+    <div class="item"><strong>Key commands:</strong></div>
+    <div class="code">q()           # quit R
+ls()          # list workspace objects
+rm(x)         # remove object x
+source("f.R") # run script file
+sink("f.txt") # divert output to file
+sink()        # restore to console</div>
+    <div class="item"><strong>Assignment operators:</strong> <code>&lt;-</code> (preferred), <code>=</code>, <code>-&gt;</code>, <code>&lt;&lt;-</code> (global)</div>
+    <div class="item"><strong>Data types:</strong> numeric, integer (1L), complex (3+2i), character ("abc"), logical (TRUE/FALSE)</div>
+    <div class="item"><strong>Vectors — key functions:</strong></div>
+    <div class="code">c(1,2,3)           # create vector
+length(x)          # length
+sort(x)            # sort
+x[2]               # access element
+is.na(x)           # check missing
+mean(x, na.rm=TRUE)# ignore NAs
+seq(1,10,by=2)     # sequence
+rep(2, times=4)    # repeat
+1:5                # shorthand sequence</div>
+    <div class="tip">Recycling rule: shorter vector repeats to match longer one. Works only if lengths are multiples.</div>
+    <div class="q">Likely Q: What is a vector? Write R code to create and access a vector.</div>
+  </div>
+</div>
+
+<div class="unit" id="u1">
+  <div class="section">
+    <h3><span class="badge amber">Unit 2</span> Objects, Arrays & Matrices</h3>
+    <div class="item"><strong>mode() vs typeof() vs class():</strong></div>
+    <div class="code">mode(5)    # "numeric"  — basic data type
+typeof(5)  # "double"   — internal storage
+class(5)   # "numeric"  — object behavior</div>
+    <div class="item"><strong>Attributes:</strong></div>
+    <div class="code">attributes(x)               # view all
+attr(x,"names") <- c("A","B") # set names
+names(x) <- c("A","B","C")   # shortcut</div>
+    <div class="item"><strong>Factors (categorical data):</strong></div>
+    <div class="code">factor(c("M","F","M"))         # unordered
+factor(c("S","M","L"), levels=c("S","M","L"), ordered=TRUE) # ordered</div>
+    <div class="item"><strong>tapply():</strong> Apply function to groups</div>
+    <div class="code">tapply(marks, section, mean)   # avg per group</div>
+    <div class="item"><strong>Matrix:</strong></div>
+    <div class="code">matrix(1:6, nrow=2, ncol=3)    # fill by column
+matrix(1:6, nrow=2, byrow=TRUE) # fill by row
+t(m)           # transpose
+m %*% n        # matrix multiplication
+cbind(m, col)  # add column
+rbind(m, row)  # add row
+dim(m)         # dimensions</div>
+    <div class="item"><strong>Array (3D+):</strong></div>
+    <div class="code">array(1:24, dim=c(2,3,4))      # 3D array
+a[1,2,3]                       # access element
+aperm(a, c(2,1,3))             # generalized transpose</div>
+    <div class="item"><strong>Outer product:</strong></div>
+    <div class="code">outer(c(1,2,3), c(4,5))        # multiplication table
+outer(x, y, "+")               # using addition</div>
+    <div class="tip">Matrix multiplication condition: A(m×n) × B(n×p) → result is m×p. Use %*% not *</div>
+    <div class="q">Likely Q: Difference between ordered and unordered factors with example. / Explain tapply().</div>
+  </div>
+</div>
+
+<div class="unit" id="u2">
+  <div class="section">
+    <h3><span class="badge green">Unit 3</span> Lists & Dataframes</h3>
+    <div class="item"><strong>List — heterogeneous elements:</strong></div>
+    <div class="code">lst <- list(1, "a", TRUE)       # create
+lst[[2]]                        # access
+lst[1] <- "orange"              # modify
+length(lst)                     # length
+append(lst, "new")              # add item
+lst[-1]                         # remove first item
+Fruit_list$Apple                # named access</div>
+    <div class="item"><strong>Dataframe:</strong></div>
+    <div class="code">df <- data.frame(Name=c("A","B"), Age=c(25,30))
+df[1]           # first column
+df[["Age"]]     # by name
+df$Age          # dollar notation
+rbind(df, row)  # add row
+cbind(df, col)  # add column
+df[3,]          # 3rd row
+df[,2]          # 2nd column
+df[4:8, 2:5]    # rows 4-8, cols 2-5</div>
+    <div class="item"><strong>attach() / detach():</strong></div>
+    <div class="code">attach(student)   # access columns directly by name
+Marks             # works without student$Marks
+detach(student)   # remove direct access</div>
+    <div class="item"><strong>scan() — read from file/keyboard:</strong></div>
+    <div class="code">scan()                          # keyboard input
+scan("data.txt")                # numeric file
+scan("names.txt", what=character()) # character
+scan("marks.txt", sep=",")      # CSV
+scan("data.txt", skip=1, n=3)   # skip & limit</div>
+    <div class="item"><strong>Built-in datasets:</strong></div>
+    <div class="code">data()           # list all datasets
+data(iris)       # load iris
+head(iris)       # first 6 rows
+str(iris)        # structure
+summary(iris)    # statistics
+dim(iris)        # rows × columns</div>
+    <div class="tip">Key difference: List = heterogeneous (mixed types). Dataframe = table (each column same type, rows can mix).</div>
+    <div class="q">Likely Q: Explain attach() and detach() with example. / Difference between scan() and read.table().</div>
+  </div>
+</div>
+
+<div class="unit" id="u3">
+  <div class="section">
+    <h3><span class="badge coral">Unit 4</span> Loops & Control Statements</h3>
+    <div class="item"><strong>if / if-else:</strong></div>
+    <div class="code">if (x > 0) { print("positive") }
+
+if (age > 18) {
+  print("can vote")
+} else {
+  print("cannot vote")
+}</div>
+    <div class="item"><strong>for loop:</strong></div>
+    <div class="code">for (i in 1:5) { print(i^2) }
+
+for (i in c(2,4,6)) { print(i) }</div>
+    <div class="item"><strong>while loop:</strong></div>
+    <div class="code">i <- 1
+while (i < 6) {
+  print(i)
+  i <- i + 1
+}</div>
+    <div class="item"><strong>repeat loop:</strong></div>
+    <div class="code">x <- 1
+repeat {
+  print(x)
+  x <- x + 1
+  if (x > 5) { break }
+}</div>
+    <div class="item"><strong>break & next:</strong></div>
+    <div class="code">break   # exits the loop entirely
+next    # skips current iteration, continues loop</div>
+    <div class="item"><strong>Factorial program (important!):</strong></div>
+    <div class="code">num <- as.integer(readline("Enter: "))
+factorial <- 1
+for (i in 1:num) {
+  factorial <- factorial * i
+}
+print(factorial)</div>
+    <div class="item"><strong>Multiplication table:</strong></div>
+    <div class="code">num <- 5
+for (i in 1:10) {
+  print(paste(num,'x',i,'=',num*i))
+}</div>
+    <div class="tip">Remember: break = stop loop. next = skip and continue. repeat needs a break or it runs forever!</div>
+    <div class="q">Likely Q: Write R program to find factorial. / Differentiate break and next with example.</div>
+  </div>
+</div>
+
+<div class="unit" id="u4">
+  <div class="section">
+    <h3><span class="badge">Unit 5</span> Graphical Procedures</h3>
+    <div class="item"><strong>High-level plotting functions (create complete graph):</strong></div>
+    <div class="code">plot(x, y, main="Title", xlab="X", ylab="Y", col="blue", pch=19, type="l")
+hist(data, col="lightblue", breaks=5)
+barplot(values, names.arg=c("A","B"), col="orange")
+boxplot(marks, col="green")
+pie(x, labels=c("A","B"), col=c("red","blue"))
+pairs(iris[,1:4])    # scatter plot matrix (multivariate)
+curve(x^2, from=0, to=5)</div>
+    <div class="item"><strong>Low-level plotting (add to existing plot):</strong></div>
+    <div class="code">points(x, y, col="red", pch=19)  # add points
+lines(x, y, col="blue", lwd=2)   # add lines
+abline(lm(y~x), col="red")       # regression line
+text(x, y, labels=c("A","B"))    # add labels
+legend("topleft", legend="Data", col="red", pch=19)
+grid()                            # add grid lines</div>
+    <div class="item"><strong>par() — graphics parameters:</strong></div>
+    <div class="code">par(col="blue", lwd=2, pch=19)
+par(mfrow=c(2,2))   # 2x2 grid of plots
+par(mar=c(5,4,4,2)) # margins</div>
+    <div class="item"><strong>Mathematical annotation:</strong></div>
+    <div class="code">plot(x, y, main=expression(y == x^2))
+plot(1:10, main=expression(alpha + beta))
+text(3, 10, expression(y == x^2))
+# ^ = superscript,  [] = subscript</div>
+    <div class="item"><strong>Hershey vector fonts:</strong></div>
+    <div class="code">text(5, 5, "Example", vfont=c("serif","plain"), cex=2)</div>
+    <div class="item"><strong>Interactive graphics:</strong></div>
+    <div class="code">identify(x, y, labels=c("A","B"))  # click to label points
+locator(3)                          # get coordinates of clicks</div>
+    <div class="tip">High-level = creates new plot. Low-level = adds to existing plot. Remember this difference!</div>
+    <div class="q">Likely Q: Explain plot() for multivariate data. / Difference between high-level and low-level plotting. / Explain par() with example.</div>
+  </div>
+</div>
+
+<div class="unit" id="u5">
+  <div class="section">
+    <h3><span class="badge">Quick MCQ Answers</span></h3>
+    <div class="grid2">
+      <div class="item"><strong>R created by</strong> → Ross Ihaka & Robert Gentleman</div>
+      <div class="item"><strong>R is mainly used for</strong> → Statistical Analysis</div>
+      <div class="item"><strong>R is a ___ language</strong> → Interpreted</div>
+      <div class="item"><strong>Quit R command</strong> → q()</div>
+      <div class="item"><strong>R inspired by</strong> → S language</div>
+      <div class="item"><strong>Default prompt in R</strong> → ></div>
+      <div class="item"><strong>Help for mean()</strong> → help(mean) or ?mean</div>
+      <div class="item"><strong>List workspace objects</strong> → ls()</div>
+      <div class="item"><strong>Remove object x</strong> → rm(x)</div>
+      <div class="item"><strong>Assignment operator</strong> → <- (preferred)</div>
+      <div class="item"><strong>Check data type</strong> → class(x)</div>
+      <div class="item"><strong>Integer declaration</strong> → 1L, 55L</div>
+      <div class="item"><strong>scan() returns</strong> → Vector</div>
+      <div class="item"><strong>read.table() returns</strong> → Data frame</div>
+      <div class="item"><strong>Matrix multiplication</strong> → %*%</div>
+      <div class="item"><strong>Scatter plot matrix</strong> → pairs()</div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Key functions to remember</h3>
+    <span class="pill">c()</span><span class="pill">length()</span><span class="pill">sort()</span><span class="pill">seq()</span><span class="pill">rep()</span><span class="pill">is.na()</span><span class="pill">na.omit()</span><span class="pill">matrix()</span><span class="pill">t()</span><span class="pill">dim()</span><span class="pill">cbind()</span><span class="pill">rbind()</span><span class="pill">factor()</span><span class="pill">tapply()</span><span class="pill">outer()</span><span class="pill">aperm()</span><span class="pill">list()</span><span class="pill">data.frame()</span><span class="pill">attach()</span><span class="pill">detach()</span><span class="pill">scan()</span><span class="pill">head()</span><span class="pill">str()</span><span class="pill">summary()</span><span class="pill">plot()</span><span class="pill">hist()</span><span class="pill">barplot()</span><span class="pill">pie()</span><span class="pill">boxplot()</span><span class="pill">pairs()</span><span class="pill">par()</span><span class="pill">points()</span><span class="pill">lines()</span><span class="pill">abline()</span><span class="pill">text()</span><span class="pill">legend()</span><span class="pill">identify()</span><span class="pill">locator()</span>
+  </div>
+</div>
+
+</div>
+<script>
+function show(n) {
+  document.querySelectorAll('.unit').forEach((u,i) => u.classList.toggle('active', i===n));
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===n));
+}
+</script>
